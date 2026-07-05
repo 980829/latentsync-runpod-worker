@@ -5,7 +5,8 @@ FROM nvidia/cuda:12.8.1-cudnn-runtime-ubuntu22.04
 ENV DEBIAN_FRONTEND=noninteractive PIP_NO_CACHE_DIR=1
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-      python3 python3-pip git ffmpeg libgl1 libglib2.0-0 \
+      python3 python3-pip python3-dev git ffmpeg libgl1 libglib2.0-0 \
+      build-essential cmake \
  && rm -rf /var/lib/apt/lists/*
 
 # torch cu128 (Blackwell sm_120) — override LatentSync's pinned 2.5.1+cu121
